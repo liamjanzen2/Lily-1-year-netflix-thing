@@ -1,0 +1,527 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Us — One Year</title>
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+
+    body {
+      background: #0a0a0a;
+      color: #fff;
+      font-family: 'Georgia', serif;
+      overflow-x: hidden;
+    }
+
+    /* ─── NAV ─────────────────────────────────────────── */
+    nav {
+      position: fixed;
+      top: 0; left: 0; right: 0;
+      padding: 1.25rem 5%;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      z-index: 50;
+      background: linear-gradient(to bottom, rgba(0,0,0,0.75) 0%, transparent 100%);
+    }
+    .nav-logo {
+      font-size: 1.3rem;
+      color: #e74c3c;
+      letter-spacing: 3px;
+    }
+    .nav-label {
+      font-family: 'Helvetica Neue', sans-serif;
+      font-size: 11px;
+      letter-spacing: 2px;
+      color: rgba(255,255,255,0.3);
+      text-transform: uppercase;
+    }
+
+    /* ─── HERO ────────────────────────────────────────── */
+    .hero {
+      position: relative;
+      height: 72vh;
+      min-height: 440px;
+      display: flex;
+      align-items: flex-end;
+      padding: 0 6% 5rem;
+      overflow: hidden;
+    }
+    .hero-bg {
+      position: absolute; inset: 0;
+      background: radial-gradient(ellipse at 55% 30%, #3d0f0f 0%, #1a0505 45%, #0a0a0a 80%);
+    }
+    /* Floating hearts */
+    .hearts { position: absolute; inset: 0; pointer-events: none; overflow: hidden; }
+    .heart {
+      position: absolute;
+      color: #e74c3c;
+      opacity: 0.07;
+      animation: rise linear infinite;
+      font-size: 1rem;
+      user-select: none;
+    }
+    @keyframes rise {
+      0%   { transform: translateY(110%) rotate(0deg); opacity: 0; }
+      10%  { opacity: 0.09; }
+      90%  { opacity: 0.05; }
+      100% { transform: translateY(-110%) rotate(360deg); opacity: 0; }
+    }
+    .hero-content { position: relative; z-index: 2; max-width: 520px; }
+    .hero-eyebrow {
+      font-family: 'Helvetica Neue', sans-serif;
+      font-size: 10px;
+      letter-spacing: 4px;
+      text-transform: uppercase;
+      color: #e74c3c;
+      margin-bottom: 0.8rem;
+    }
+    .hero-title {
+      font-size: clamp(2.4rem, 5.5vw, 4rem);
+      font-weight: 400;
+      line-height: 1.05;
+      margin-bottom: 1rem;
+    }
+    .hero-title em { color: #e74c3c; font-style: italic; }
+    .hero-desc {
+      font-family: 'Helvetica Neue', sans-serif;
+      font-size: 14px;
+      color: rgba(255,255,255,0.55);
+      line-height: 1.65;
+      margin-bottom: 1.75rem;
+      max-width: 400px;
+    }
+    .hero-btn {
+      background: #fff;
+      color: #000;
+      border: none;
+      padding: 11px 28px;
+      border-radius: 4px;
+      font-size: 14px;
+      font-weight: 600;
+      font-family: 'Helvetica Neue', sans-serif;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 9px;
+      letter-spacing: 0.3px;
+      transition: background 0.15s;
+    }
+    .hero-btn:hover { background: rgba(255,255,255,0.85); }
+    .hero-btn svg { width: 14px; height: 14px; }
+
+    /* ─── ROWS ────────────────────────────────────────── */
+    .rows { padding: 0 5% 5rem; }
+
+    /*
+      ┌─────────────────────────────────────────────────┐
+      │  HOW TO ADD A NEW ROW:                          │
+      │  Copy one .row block below and paste it after  │
+      │  the last one. Change the .row-title text and  │
+      │  add your own .vcard entries inside .cards.     │
+      └─────────────────────────────────────────────────┘
+    */
+    .row { margin-bottom: 3rem; }
+    .row-title {
+      font-family: 'Helvetica Neue', sans-serif;
+      font-size: 12px;
+      font-weight: 600;
+      letter-spacing: 2.5px;
+      text-transform: uppercase;
+      color: rgba(255,255,255,0.45);
+      margin-bottom: 1rem;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+    .row-title::after {
+      content: '';
+      flex: 1;
+      height: 1px;
+      background: rgba(255,255,255,0.07);
+    }
+    .cards {
+      display: flex;
+      gap: 12px;
+      overflow-x: auto;
+      padding-bottom: 6px;
+      scrollbar-width: none;
+    }
+    .cards::-webkit-scrollbar { display: none; }
+
+    /* ─── VIDEO CARD ──────────────────────────────────── */
+    /*
+      HOW TO ADD A CARD:
+      Copy a .vcard block, change the data-title,
+      data-date, data-desc, and data-vimeo attributes,
+      and update the .thumb-bg color/emoji.
+
+      data-vimeo: paste just the Vimeo video ID here.
+      e.g. for https://vimeo.com/123456789 use "123456789"
+    */
+    .vcard {
+      flex: 0 0 200px;
+      border-radius: 6px;
+      overflow: hidden;
+      cursor: pointer;
+      position: relative;
+      background: #181818;
+      transition: transform 0.2s, box-shadow 0.2s;
+    }
+    .vcard:hover {
+      transform: scale(1.05);
+      box-shadow: 0 10px 40px rgba(0,0,0,0.7);
+      z-index: 2;
+    }
+    .thumb {
+      width: 100%;
+      height: 115px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 2.2rem;
+      position: relative;
+      overflow: hidden;
+    }
+    /* Thumbnail background colours — swap these to change card colour */
+    .bg-red    { background: radial-gradient(circle at 35% 40%, #922b21, #4a0a0a); }
+    .bg-purple { background: radial-gradient(circle at 60% 30%, #6c3483, #2c0a3a); }
+    .bg-blue   { background: radial-gradient(circle at 50% 50%, #1a5276, #0a1a2e); }
+    .bg-green  { background: radial-gradient(circle at 40% 60%, #1e8449, #0a2a15); }
+    .bg-amber  { background: radial-gradient(circle at 50% 40%, #b7770d, #3a1a00); }
+    .bg-pink   { background: radial-gradient(circle at 50% 50%, #a93226, #2a0a1a); }
+
+    .vcard-overlay {
+      position: absolute; inset: 0;
+      background: rgba(0,0,0,0.4);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      opacity: 0;
+      transition: opacity 0.2s;
+    }
+    .vcard:hover .vcard-overlay { opacity: 1; }
+    .play-btn {
+      width: 42px; height: 42px;
+      background: rgba(255,255,255,0.92);
+      border-radius: 50%;
+      display: flex; align-items: center; justify-content: center;
+    }
+    .play-btn svg { width: 16px; height: 16px; fill: #000; margin-left: 2px; }
+    .vcard-info { padding: 10px 12px 14px; }
+    .vcard-title {
+      font-family: 'Helvetica Neue', sans-serif;
+      font-size: 13px;
+      font-weight: 500;
+      color: #fff;
+      margin-bottom: 3px;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .vcard-date {
+      font-family: 'Helvetica Neue', sans-serif;
+      font-size: 11px;
+      color: rgba(255,255,255,0.35);
+    }
+
+    /* ─── MODAL ───────────────────────────────────────── */
+    .modal-wrap {
+      display: none;
+      position: fixed; inset: 0;
+      background: rgba(0,0,0,0.88);
+      z-index: 200;
+      align-items: center;
+      justify-content: center;
+      padding: 2rem;
+    }
+    .modal-wrap.open { display: flex; }
+    .modal {
+      background: #181818;
+      border-radius: 10px;
+      width: 100%;
+      max-width: 620px;
+      overflow: hidden;
+      position: relative;
+    }
+    .modal-video {
+      width: 100%;
+      aspect-ratio: 16/9;
+      background: #0a0a0a;
+    }
+    .modal-video iframe {
+      width: 100%; height: 100%;
+      border: none;
+    }
+    .modal-placeholder {
+      width: 100%;
+      aspect-ratio: 16/9;
+      background: #0f0f0f;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      color: rgba(255,255,255,0.25);
+      font-family: 'Helvetica Neue', sans-serif;
+      font-size: 13px;
+    }
+    .modal-placeholder svg { width: 36px; height: 36px; opacity: 0.25; }
+    .modal-body { padding: 1.25rem 1.5rem 1.75rem; }
+    .modal-title {
+      font-size: 1.35rem;
+      font-weight: 400;
+      color: #fff;
+      margin-bottom: 4px;
+    }
+    .modal-date {
+      font-family: 'Helvetica Neue', sans-serif;
+      font-size: 12px;
+      color: rgba(255,255,255,0.35);
+      margin-bottom: 0.75rem;
+    }
+    .modal-desc {
+      font-family: 'Helvetica Neue', sans-serif;
+      font-size: 14px;
+      color: rgba(255,255,255,0.6);
+      line-height: 1.65;
+    }
+    .modal-close {
+      position: absolute;
+      top: 12px; right: 14px;
+      width: 32px; height: 32px;
+      background: rgba(0,0,0,0.55);
+      border: none;
+      border-radius: 50%;
+      color: #fff;
+      font-size: 20px;
+      cursor: pointer;
+      display: flex; align-items: center; justify-content: center;
+      line-height: 1;
+      transition: background 0.15s;
+    }
+    .modal-close:hover { background: rgba(255,255,255,0.15); }
+  </style>
+</head>
+<body>
+
+<!-- ─── NAV ──────────────────────────────────────────── -->
+<nav>
+  <div class="nav-logo">♥ US</div>
+  <!-- EDIT: change this to whatever you want in the top right -->
+  <div class="nav-label">One Year Together</div>
+</nav>
+
+
+<!-- ─── HERO ─────────────────────────────────────────── -->
+<!--
+  EDIT THIS SECTION:
+  - Change hero-eyebrow to whatever short label you want
+  - Change hero-title to your featured memory name
+  - Change hero-desc to a sentence about that memory
+  - Change data-vimeo on the button to your Vimeo video ID
+    (or leave it blank and it will show the placeholder)
+-->
+<div class="hero">
+  <div class="hero-bg"></div>
+  <div class="hearts" id="hearts"></div>
+  <div class="hero-content">
+    <div class="hero-eyebrow">Featured Memory</div>
+    <h1 class="hero-title">Our First <em>Adventure</em></h1>
+    <p class="hero-desc">Write a sentence or two here about this memory. Make it personal — she'll read it before she hits play.</p>
+    <button class="hero-btn" data-vimeo="" data-title="Our First Adventure" data-date="Month Day, Year" data-desc="Write a longer description for the modal here.">
+      <svg viewBox="0 0 24 24"><polygon points="5,3 19,12 5,21" fill="#000"/></svg>
+      Play
+    </button>
+  </div>
+</div>
+
+
+<!-- ─── ROWS ─────────────────────────────────────────── -->
+<div class="rows">
+
+  <!--
+    ════════════════════════════════════════════
+    ROW — duplicate this whole block to add rows
+    ════════════════════════════════════════════
+  -->
+  <div class="row">
+
+    <!-- EDIT: change the row title -->
+    <div class="row-title">Our First Year</div>
+
+    <div class="cards">
+
+      <!--
+        ┌──────────────────────────────────────┐
+        │  CARD TEMPLATE                       │
+        │  Copy and paste this block to add    │
+        │  more videos to this row.            │
+        │                                      │
+        │  data-vimeo  → your Vimeo video ID   │
+        │  data-title  → card title            │
+        │  data-date   → date shown in modal   │
+        │  data-desc   → description in modal  │
+        │                                      │
+        │  Change .bg-red to another colour:   │
+        │  bg-red / bg-purple / bg-blue /      │
+        │  bg-green / bg-amber / bg-pink       │
+        │                                      │
+        │  Change the emoji to whatever fits   │
+        └──────────────────────────────────────┘
+      -->
+
+      <div class="vcard"
+        data-vimeo=""
+        data-title="Our First Date"
+        data-date="Month Day, Year"
+        data-desc="Write something about this memory here.">
+        <div class="thumb bg-red">🌹</div>
+        <div class="vcard-overlay">
+          <div class="play-btn"><svg viewBox="0 0 24 24"><polygon points="5,3 19,12 5,21"/></svg></div>
+        </div>
+        <div class="vcard-info">
+          <div class="vcard-title">Our First Date</div>
+          <div class="vcard-date">Month Day, Year</div>
+        </div>
+      </div>
+
+      <div class="vcard"
+        data-vimeo=""
+        data-title="Memory Two"
+        data-date="Month Day, Year"
+        data-desc="Write something about this memory here.">
+        <div class="thumb bg-purple">✨</div>
+        <div class="vcard-overlay">
+          <div class="play-btn"><svg viewBox="0 0 24 24"><polygon points="5,3 19,12 5,21"/></svg></div>
+        </div>
+        <div class="vcard-info">
+          <div class="vcard-title">Memory Two</div>
+          <div class="vcard-date">Month Day, Year</div>
+        </div>
+      </div>
+
+      <div class="vcard"
+        data-vimeo=""
+        data-title="Memory Three"
+        data-date="Month Day, Year"
+        data-desc="Write something about this memory here.">
+        <div class="thumb bg-blue">🌊</div>
+        <div class="vcard-overlay">
+          <div class="play-btn"><svg viewBox="0 0 24 24"><polygon points="5,3 19,12 5,21"/></svg></div>
+        </div>
+        <div class="vcard-info">
+          <div class="vcard-title">Memory Three</div>
+          <div class="vcard-date">Month Day, Year</div>
+        </div>
+      </div>
+
+      <!-- Add more cards above this line -->
+
+    </div>
+  </div>
+  <!-- END ROW — copy from above to add another row -->
+
+</div>
+
+
+<!-- ─── MODAL ────────────────────────────────────────── -->
+<div class="modal-wrap" id="modal">
+  <div class="modal">
+    <button class="modal-close" id="modal-close">×</button>
+    <div class="modal-video" id="modal-video"></div>
+    <div class="modal-body">
+      <div class="modal-title" id="modal-title"></div>
+      <div class="modal-date" id="modal-date"></div>
+      <div class="modal-desc" id="modal-desc"></div>
+    </div>
+  </div>
+</div>
+
+
+<script>
+  // ─── Floating hearts in hero
+  const heartsEl = document.getElementById('hearts');
+  for (let i = 0; i < 20; i++) {
+    const h = document.createElement('span');
+    h.className = 'heart';
+    h.textContent = '♥';
+    h.style.left = (Math.random() * 100) + '%';
+    h.style.fontSize = (0.7 + Math.random() * 1.1) + 'rem';
+    h.style.animationDuration = (9 + Math.random() * 14) + 's';
+    h.style.animationDelay = '-' + (Math.random() * 14) + 's';
+    heartsEl.appendChild(h);
+  }
+
+  // ─── Modal logic
+  const modal     = document.getElementById('modal');
+  const modalVid  = document.getElementById('modal-video');
+  const modalTitle = document.getElementById('modal-title');
+  const modalDate  = document.getElementById('modal-date');
+  const modalDesc  = document.getElementById('modal-desc');
+
+  function openModal(vimeoId, title, date, desc) {
+    modalTitle.textContent = title;
+    modalDate.textContent  = date;
+    modalDesc.textContent  = desc;
+
+    if (vimeoId) {
+      // Loads your Vimeo video in the modal
+      modalVid.innerHTML = `<iframe
+        src="https://player.vimeo.com/video/${vimeoId}?autoplay=1&color=e74c3c&title=0&byline=0&portrait=0"
+        allow="autoplay; fullscreen"
+        allowfullscreen>
+      </iframe>`;
+    } else {
+      // Placeholder shown until you add a Vimeo ID
+      modalVid.innerHTML = `
+        <div class="modal-placeholder">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1">
+            <rect x="2" y="3" width="20" height="14" rx="2"/>
+            <polygon points="10,8 16,11 10,14" fill="currentColor"/>
+          </svg>
+          <span>Add your Vimeo ID to data-vimeo</span>
+        </div>`;
+    }
+
+    modal.classList.add('open');
+  }
+
+  function closeModal() {
+    modal.classList.remove('open');
+    modalVid.innerHTML = ''; // stops video playing in background
+  }
+
+  // Wire up all cards
+  document.querySelectorAll('.vcard').forEach(card => {
+    card.addEventListener('click', () => {
+      openModal(
+        card.dataset.vimeo,
+        card.dataset.title,
+        card.dataset.date,
+        card.dataset.desc
+      );
+    });
+  });
+
+  // Wire up hero play button
+  document.querySelector('.hero-btn').addEventListener('click', function() {
+    openModal(
+      this.dataset.vimeo,
+      this.dataset.title,
+      this.dataset.date,
+      this.dataset.desc
+    );
+  });
+
+  // Close modal
+  document.getElementById('modal-close').addEventListener('click', closeModal);
+  modal.addEventListener('click', e => { if (e.target === modal) closeModal(); });
+
+  // Close with Escape key
+  document.addEventListener('keydown', e => { if (e.key === 'Escape') closeModal(); });
+</script>
+
+</body>
+</html>
